@@ -1,0 +1,20 @@
+@model SistemaFacturacionMVC.Models.Tblproducto
+@{ ViewData["Title"] = "Crear producto"; }
+
+<div class="page-header">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p class="page-subtitle">TBLPRODUCTOS · Nuevo registro</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <form asp-action="Create" method="post">
+        <partial name="_FormFields" />
+        <div class="form-actions">
+            <button type="submit" class="btn btn-warning text-dark">Guardar producto</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

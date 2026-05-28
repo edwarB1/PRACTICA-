@@ -1,0 +1,40 @@
+@model SistemaFacturacionMVC.Models.Tblempleado
+@{
+    ViewData["Title"] = "Detalle empleado";
+}
+
+<div class="page-header">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p class="page-subtitle">TBLEMPLEADO · ID @Model.IdEmpleado</p>
+    </div>
+</div>
+
+<div class="detail-card">
+    <dl class="row mb-0">
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Nombre)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Nombre)</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Apellido)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Apellido)</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Documento)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Documento)</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Telefono)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Telefono)</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Direccion)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Direccion)</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Correo)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Correo)</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Cargo)</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Cargo)</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Estado)</dt>
+        <dd class="col-sm-8">
+            <span class="badge-status @(Model.Estado ? "active" : "inactive")">
+                @(Model.Estado ? "Activo" : "Inactivo")
+            </span>
+        </dd>
+    </dl>
+    <div class="form-actions border-0 pt-3 mt-2">
+        <a asp-action="Edit" asp-route-id="@Model.IdEmpleado" class="btn btn-primary">Editar</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+    </div>
+</div>

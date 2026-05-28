@@ -1,0 +1,19 @@
+@model SistemaFacturacionMVC.Models.Tblproducto
+@{ ViewData["Title"] = "Eliminar producto"; }
+
+<div class="delete-card">
+    <h1>@ViewData["Title"]</h1>
+    <p class="text-muted mb-4">¿Confirma la eliminación de este producto?</p>
+    <dl class="row mb-4">
+        <dt class="col-sm-4">Nombre</dt><dd class="col-sm-8 fw-semibold">@Model.Nombre</dd>
+        <dt class="col-sm-4">Precio</dt><dd class="col-sm-8 text-success">@Model.Precio.ToString("C0")</dd>
+        <dt class="col-sm-4">Stock</dt><dd class="col-sm-8">@Model.Stock</dd>
+    </dl>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="IdProducto" />
+        <div class="form-actions border-0 p-0 m-0">
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>

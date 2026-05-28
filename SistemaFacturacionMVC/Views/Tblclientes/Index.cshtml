@@ -1,0 +1,57 @@
+@model IEnumerable<SistemaFacturacionMVC.Models.Tblcliente>
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="page-header">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p class="page-subtitle">Tabla TBLCLIENTES</p>
+    </div>
+    <a asp-action="Create" class="btn btn-success btn-create">+ Nuevo cliente</a>
+</div>
+
+<div class="content-card">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">No hay clientes registrados. <a asp-action="Create">Crear el primero</a></div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table data-table mb-0">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                        <th>@Html.DisplayNameFor(model => model.Documento)</th>
+                        <th>@Html.DisplayNameFor(model => model.Telefono)</th>
+                        <th>@Html.DisplayNameFor(model => model.Correo)</th>
+                        <th>@Html.DisplayNameFor(model => model.Estado)</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+            @foreach (var item in Model)
+            {
+                    <tr>
+                        <td class="fw-semibold">@Html.DisplayFor(modelItem => item.Nombre)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Documento)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Correo)</td>
+                        <td>
+                            <span class="badge-status @(item.Estado ? "active" : "inactive")">
+                                @(item.Estado ? "Activo" : "Inactivo")
+                            </span>
+                        </td>
+                        <td class="actions-cell text-end">
+                            <a asp-action="Edit" asp-route-id="@item.IdCliente" class="btn btn-sm btn-outline-primary btn-action">Editar</a>
+                            <a asp-action="Details" asp-route-id="@item.IdCliente" class="btn btn-sm btn-outline-secondary btn-action">Ver</a>
+                            <a asp-action="Delete" asp-route-id="@item.IdCliente" class="btn btn-sm btn-outline-danger btn-action">Eliminar</a>
+                        </td>
+                    </tr>
+            }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

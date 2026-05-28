@@ -1,0 +1,27 @@
+@model SistemaFacturacionMVC.Models.Tblcliente
+@{ ViewData["Title"] = "Detalle cliente"; }
+
+<div class="page-header">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p class="page-subtitle">TBLCLIENTES · ID @Model.IdCliente</p>
+    </div>
+</div>
+
+<div class="detail-card">
+    <dl class="row mb-0">
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Nombre)</dt><dd class="col-sm-8">@Model.Nombre</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Documento)</dt><dd class="col-sm-8">@Model.Documento</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Telefono)</dt><dd class="col-sm-8">@Model.Telefono</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Direccion)</dt><dd class="col-sm-8">@Model.Direccion</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Correo)</dt><dd class="col-sm-8">@Model.Correo</dd>
+        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Estado)</dt>
+        <dd class="col-sm-8">
+            <span class="badge-status @(Model.Estado ? "active" : "inactive")">@(Model.Estado ? "Activo" : "Inactivo")</span>
+        </dd>
+    </dl>
+    <div class="form-actions border-0 pt-3 mt-2">
+        <a asp-action="Edit" asp-route-id="@Model.IdCliente" class="btn btn-success">Editar</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+    </div>
+</div>

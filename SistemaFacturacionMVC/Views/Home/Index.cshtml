@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hero-section">
+    <span class="hero-badge">ASP.NET Core MVC · Entity Framework</span>
+    <h1>Sistema de Facturación Web</h1>
+    <p class="lead">Gestión de empleados, clientes y productos con patrón Modelo-Vista-Controlador y acceso a datos.</p>
+    <p class="small text-muted mb-0">Edwar Ferney Mosquera Mosquera</p>
+</section>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card module-card module-empleados border-0">
+            <div class="card-body">
+                <div class="module-icon">E</div>
+                <h5 class="card-title">TBLEMPLEADO</h5>
+                <p class="card-text">Consulta, ingreso, modificación y retiro de empleados del sistema.</p>
+                <a asp-controller="Tblempleado" asp-action="Index" class="btn btn-primary">Gestionar empleados</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card module-card module-clientes border-0">
+            <div class="card-body">
+                <div class="module-icon">C</div>
+                <h5 class="card-title">TBLCLIENTES</h5>
+                <p class="card-text">Administración del catálogo de clientes para el proceso de facturación.</p>
+                <a asp-controller="Tblclientes" asp-action="Index" class="btn btn-success">Gestionar clientes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card module-card module-productos border-0">
+            <div class="card-body">
+                <div class="module-icon">P</div>
+                <h5 class="card-title">TBLPRODUCTOS</h5>
+                <p class="card-text">Control de inventario, precios, stock y categorías de productos.</p>
+                <a asp-controller="Tblproductos" asp-action="Index" class="btn btn-warning text-dark">Gestionar productos</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="info-panel">
+    <h4>Arquitectura MVC</h4>
+    <ul>
+        <li><strong>Modelo:</strong> Entidades y <code>FacturacionDbContext</code> — acceso y persistencia de datos.</li>
+        <li><strong>Vista:</strong> Páginas Razor (<code>.cshtml</code>) — interfaz presentada al usuario.</li>
+        <li><strong>Controlador:</strong> <code>TblempleadoController</code>, <code>TblclientesController</code>, <code>TblproductosController</code> — lógica y flujo de solicitudes.</li>
+    </ul>
+</div>

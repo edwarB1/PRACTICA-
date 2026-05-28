@@ -1,0 +1,26 @@
+@model SistemaFacturacionMVC.Models.Tblempleado
+@{
+    ViewData["Title"] = "Editar empleado";
+}
+
+<div class="page-header">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p class="page-subtitle">TBLEMPLEADO · ID @Model.IdEmpleado</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="IdEmpleado" />
+        <partial name="_FormFields" />
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Actualizar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
